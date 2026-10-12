@@ -53,3 +53,24 @@ jobs:
           set +e
           gspec fetch https://moz.com/learn/seo
           test $? -eq 2
+
+  readme-install:
+    # The README install line (remote tarball, global), on this commit. A global `github:` install on npm 10
+    # left gspec as a dangling link into a deleted temp clone (2026-10-12); this job runs the real path.
+    name: README install line (${{ matrix.os }}, Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install -g --allow-remote=all https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz
+      - run: gspec --version
+      - run: gspec quote https://developers.google.com/search/docs/fundamentals/creating-helpful-content "Rater data is not used directly in our ranking algorithms"
+      - name: Skill file ships with the package
+        shell: bash
+        run: test -f "$(npm root -g)/google-spec-research/skills/google-spec-research/SKILL.md"

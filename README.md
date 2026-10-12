@@ -24,7 +24,7 @@ Everything else (SEO blogs, forums, Stack Overflow, social posts, AI answers) is
 ### macOS and Linux
 
 ```bash
-npm install -g --allow-git=root github:franzenzenhofer/google-spec-research
+npm install -g --allow-remote=all https://github.com/franzenzenhofer/google-spec-research/archive/refs/heads/main.tar.gz
 gspec --version
 
 # Claude skill: symlink it from the installed package
@@ -35,7 +35,7 @@ ln -s "$(npm root -g)/google-spec-research/skills/google-spec-research" ~/.claud
 ### Windows (PowerShell)
 
 ```powershell
-npm install -g --allow-git=root github:franzenzenhofer/google-spec-research
+npm install -g --allow-remote=all https://github.com/franzenzenhofer/google-spec-research/archive/refs/heads/main.tar.gz
 gspec --version
 
 # Claude skill: a directory junction needs no admin rights
@@ -43,7 +43,7 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\google-spec-research" -Target "$(npm root -g)\google-spec-research\skills\google-spec-research"
 ```
 
-`--allow-git=root` is needed from npm 12 on, which refuses git installs by default; older npm versions ignore the flag with a warning.
+Install from the tarball URL, not from `github:franzenzenhofer/google-spec-research`: on npm 10 a global git install leaves `gspec` as a link into a temporary clone folder that npm deletes at the end, so the command is missing (measured on Ubuntu 24.04, Node 22, npm 10.9.9, 2026-10-12). `--allow-remote=all` is needed from npm 12 on, which refuses remote tarball installs by default; older npm versions ignore the flag with a warning.
 
 Prefer a plain copy? Copy the folder `skills/google-spec-research` into `~/.claude/skills/` (macOS, Linux) or `%USERPROFILE%\.claude\skills\` (Windows). Re-copy after updates.
 

@@ -1,6 +1,6 @@
 ---
 name: google-spec-research
-description: Use when answering any SEO or GEO question about Google Search (crawling, indexing, rendering, JavaScript, robots.txt, canonicals, structured data, rich results, Core Web Vitals, INP, spam policies, AI Overviews, AI-generated content, E-E-A-T, Search Quality Rater Guidelines), when someone asks "what does Google say", needs a citation or proof, or quotes an SEO blog, forum or AI answer as evidence.
+description: "Answer SEO/GEO questions about Google Search from primary Google docs: crawling, indexing, rendering, robots, canonicals, structured data, CWV/INP, spam policies, AI Overviews, QRG. Use for \"what does Google say\" and citations."
 ---
 
 # Google Spec Research
